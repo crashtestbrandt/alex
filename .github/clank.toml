@@ -1,0 +1,40 @@
+# Opts this repository in to donated work from clank@home.
+# Format: https://github.com/crashtestbrandt/clankathome/blob/main/docs/manifest.md
+# Delete this file to opt out.
+schema = 1
+
+[project]
+summary = "A configurable app for children who acquire language in whole chunks. Godot 4.7, GDScript"
+contact = "@crashtestbrandt"
+
+[policy]
+max_open_prs = 1
+claim_ttl_hours = 24
+max_attempts = 2
+
+[agent]
+instructions = """
+CLAUDE.md is the authority on this repository; read it first and follow it, including the GDScript rules and the
+rules for in-app copy. Nothing about a specific child goes in code. Keep changes minimal.
+The checks below need no Godot. If a Godot 4.7 binary is on PATH, also run tools/lint-gdscript.sh and
+`godot --headless --path . --script tests/run_unit_tests.gd` and say that they ran; if it is not, say that lint
+and the unit suites were left to CI. A pure function gets a unit test under tests/.
+Pull request titles follow `<type>(<area>) <plain description>`, where type is one of feat, fix, perf, refactor,
+docs, test, build, chore, and area is one of profiles, rooms, style, speech, child, ui, starters, geometry, tools,
+ci, docs. The title is quoted in release notes.
+Write the pull request description as short bullets, stating plainly what changed and what it now does.
+"""
+check = [
+  "tools/check-doc-size.sh",
+  "tools/check-export-presets.sh",
+]
+
+[paths]
+deny = ["LICENSE*", "PRIVACY.md", ".github/**", ".claude/**", ".mcp.json", "export_presets.cfg", "store/**"]
+
+[work.fix]
+max_diff_lines = 300
+
+[work.triage]
+
+[work.review]
