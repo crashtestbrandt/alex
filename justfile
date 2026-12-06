@@ -51,7 +51,11 @@ test:
 test-pure:
     "{{godot}}" {{headless}} --path . --script tests/run_unit_tests.gd -- --without=all
 
+# The editor that `--import` starts runs `adb kill-server` on exit when an Android SDK is set. That call prints
+# `cannot connect to daemon` when no adb server is running.
+# The import pass. It starts the adb server first when `adb` is on PATH.
 reimport:
+    @command -v adb >/dev/null && adb start-server >/dev/null 2>&1 || true
     "{{godot}}" {{headless}} --path . --import
 
 doc-size-check:
